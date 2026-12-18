@@ -8,70 +8,6 @@
 
 ---
 
-## English
-
-### About
-
-**Local Achievements** is originally developed by **[Kindeeer](https://github.com/Kindeeer)** ([Kindeeer/local-achievements](https://github.com/Kindeeer/local-achievements)). It keeps GTA VI achievement progress, a 100% checklist, and an interactive map of Leonida locally on your PC (for VODKA, LarpCity, and compatible builds) with no account or network required.
-
-**Local Achievements Arabic** is an **unofficial Arabic localization fork** built on **v3.1.0** for **Windows x86_64**, maintained by **Z9IP**. It adds full Arabic (`ar`) language support directly inside `local_achievements.dll` while keeping all 13 original languages and all original mod functionality intact.
-
-### Features
-
-- **Full Arabic User Interface:** Menus, settings, welcome screen, button prompts, confirmations, and alerts.
-- **Arabic Achievements:** All 55 built-in achievement names and descriptions translated into Arabic.
-- **Arabic 100% Checklist:** Sections, activities, counters, progress statuses, and missable hints.
-- **Arabic Map Support:** Map layers, vehicle/animal categories, safe/door code hints, and location descriptions.
-- **Right-to-Left (RTL) & Arabic Contextual Shaping:** Powered by **Windows Uniscribe** (`usp10.dll`: `ScriptStringAnalyse`, `ScriptString_pSize`, `ScriptStringOut`, `ScriptStringFree`) for accurate text width measurement, line wrapping, diacritic-safe truncation, and BiDi rendering.
-- **Mixed Text Support:** Clean handling of mixed Arabic, English, numbers, and punctuation.
-- **In-Mod Attribution:** An **About & Credits** section in Settings displaying **Kindeeer** (Original Developer), **Z9IP** (Arabic Localization & Maintenance), and the AI disclosure.
-- **All 13 Original Languages Preserved:** English, Polish, German, French, Italian, Spanish, Portuguese, Russian, Japanese, Korean, Simplified Chinese, Traditional Chinese, and Turkish remain untouched.
-- **No Extra Files Required:** Everything for Arabic localization lives inside `local_achievements.dll`; the original `local_achievements.pak` works as-is.
-
-### Installation
-
-1. Locate your game's `mods` folder and back up your existing `local_achievements.dll` if present.
-2. Download `local_achievements.dll` from the [Releases page](https://github.com/Z9IP/local-achievements-ar/releases).
-3. Copy `local_achievements.dll` into your `mods` folder, replacing the old DLL.
-4. Keep your original `local_achievements.pak` beside `local_achievements.dll` as-is — **it does not need to be modified or replaced for Arabic localization**.
-5. Launch the game, open the Achievements overlay (`F7` by default, or your configured key/pad button), go to **Settings → Language**, and select **العربية**.
-
-### Compatibility
-
-- **Base version:** `v3.1.0`
-- **Architecture:** Windows `x86_64` (`0x8664`)
-- **Original project:** [Kindeeer/local-achievements](https://github.com/Kindeeer/local-achievements)
-- **Arabic localization:** **Z9IP**
-
-### Support This Project
-
-Enjoying the Arabic localization?
-
-Your support helps **Z9IP** continue maintaining, improving, and expanding this project.
-
-Support **Z9IP** on Ko-fi:
-
-[![Support Z9IP on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/z9ip_)
-
-[https://ko-fi.com/z9ip_](https://ko-fi.com/z9ip_)
-
-### Credits
-
-- **Original Developer:** [Kindeeer](https://github.com/Kindeeer) — [Kindeeer/local-achievements](https://github.com/Kindeeer/local-achievements)
-- **Arabic Localization & Maintenance:** **Z9IP**
-
-See [CREDITS.md](CREDITS.md) for full attribution details.
-
-### AI Disclosure
-
-This Arabic localization was developed with assistance from AI tools, including Google Antigravity and Gemini. AI assistance was used for translation, localization, code modifications, Arabic RTL support, and testing assistance.
-
-### License
-
-The original project is licensed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**.
-This modified Arabic localization fork preserves the same license and terms. See [LICENSE](LICENSE) and the [original repository](https://github.com/Kindeeer/local-achievements) for details.
-
----
 
 ## العربية
 
@@ -135,3 +71,69 @@ This modified Arabic localization fork preserves the same license and terms. See
 
 المشروع الأصلي مرخص تحت رخصة **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**.
 تحافظ نسخة التعريب العربية المعدّلة هذه على الرخصة والشروط نفسها. راجع ملف [LICENSE](LICENSE) و[المستودع الأصلي](https://github.com/Kindeeer/local-achievements) لمزيد من التفاصيل.
+
+
+---
+
+## English
+
+### About
+
+**Local Achievements** is originally developed by **[Kindeeer](https://github.com/Kindeeer)** ([Kindeeer/local-achievements](https://github.com/Kindeeer/local-achievements)). It keeps GTA VI achievement progress, a 100% checklist, and an interactive map of Leonida locally on your PC (for VODKA, LarpCity, and compatible builds) with no account or network required.
+
+**Local Achievements Arabic** is an **unofficial Arabic localization fork** built on **v3.1.0** for **Windows x86_64**, maintained by **Z9IP**. It adds full Arabic (`ar`) language support directly inside `local_achievements.dll` while keeping all 13 original languages and all original mod functionality intact.
+
+### Features
+
+- **Full Arabic User Interface:** Menus, settings, welcome screen, button prompts, confirmations, and alerts.
+- **Arabic Achievements:** All 55 built-in achievement names and descriptions translated into Arabic.
+- **Arabic 100% Checklist:** Sections, activities, counters, progress statuses, and missable hints.
+- **Arabic Map Support:** Map layers, vehicle/animal categories, safe/door code hints, and location descriptions.
+- **Right-to-Left (RTL) & Arabic Contextual Shaping:** Powered by **Windows Uniscribe** (`usp10.dll`: `ScriptStringAnalyse`, `ScriptString_pSize`, `ScriptStringOut`, `ScriptStringFree`) for accurate text width measurement, line wrapping, diacritic-safe truncation, and BiDi rendering.
+- **Mixed Text Support:** Clean handling of mixed Arabic, English, numbers, and punctuation.
+- **In-Mod Attribution:** An **About & Credits** section in Settings displaying **Kindeeer** (Original Developer), **Z9IP** (Arabic Localization & Maintenance), and the AI disclosure.
+- **All 13 Original Languages Preserved:** English, Polish, German, French, Italian, Spanish, Portuguese, Russian, Japanese, Korean, Simplified Chinese, Traditional Chinese, and Turkish remain untouched.
+- **No Extra Files Required:** Everything for Arabic localization lives inside `local_achievements.dll`; the original `local_achievements.pak` works as-is.
+
+### Installation
+
+1. Locate your game's `mods` folder and back up your existing `local_achievements.dll` if present.
+2. Download `local_achievements.dll` from the [Releases page](https://github.com/Z9IP/local-achievements-ar/releases).
+3. Copy `local_achievements.dll` into your `mods` folder, replacing the old DLL.
+4. Keep your original `local_achievements.pak` beside `local_achievements.dll` as-is — **it does not need to be modified or replaced for Arabic localization**.
+5. Launch the game, open the Achievements overlay (`F7` by default, or your configured key/pad button), go to **Settings → Language**, and select **العربية**.
+
+### Compatibility
+
+- **Base version:** `v3.1.0`
+- **Architecture:** Windows `x86_64` (`0x8664`)
+- **Original project:** [Kindeeer/local-achievements](https://github.com/Kindeeer/local-achievements)
+- **Arabic localization:** **Z9IP**
+
+### Support This Project
+
+Enjoying the Arabic localization?
+
+Your support helps **Z9IP** continue maintaining, improving, and expanding this project.
+
+Support **Z9IP** on Ko-fi:
+
+[![Support Z9IP on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/z9ip_)
+
+[https://ko-fi.com/z9ip_](https://ko-fi.com/z9ip_)
+
+### Credits
+
+- **Original Developer:** [Kindeeer](https://github.com/Kindeeer) — [Kindeeer/local-achievements](https://github.com/Kindeeer/local-achievements)
+- **Arabic Localization & Maintenance:** **Z9IP**
+
+See [CREDITS.md](CREDITS.md) for full attribution details.
+
+### AI Disclosure
+
+This Arabic localization was developed with assistance from AI tools, including Google Antigravity and Gemini. AI assistance was used for translation, localization, code modifications, Arabic RTL support, and testing assistance.
+
+### License
+
+The original project is licensed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**.
+This modified Arabic localization fork preserves the same license and terms. See [LICENSE](LICENSE) and the [original repository](https://github.com/Kindeeer/local-achievements) for details.
