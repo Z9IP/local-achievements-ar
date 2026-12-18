@@ -2590,7 +2590,6 @@ mod tests {
                             | "@tutorial"
                             | "@credits_loc"
                             | "@credits_ai"
-                            | "@support_z9ip"
                             | "@sound_style"
                             | "@map_pack"
                             | "@story"

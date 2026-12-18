@@ -3287,8 +3287,18 @@ const AR: Words = Words {
     no_match: "لا توجد نتائج مطابقة",
     quote: ["«", "»"],
     months: [
-        "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر",
-        "نوفمبر", "ديسمبر",
+        "يناير",
+        "فبراير",
+        "مارس",
+        "أبريل",
+        "مايو",
+        "يونيو",
+        "يوليو",
+        "أغسطس",
+        "سبتمبر",
+        "أكتوبر",
+        "نوفمبر",
+        "ديسمبر",
     ],
     settings: "الإعدادات",
     set_key: "الفتح بمفتاح",
@@ -3332,13 +3342,7 @@ const AR: Words = Words {
     secs: " ث",
     set_theme: "نمط الإشعارات",
     set_theme_detail: "مظهر إشعارات فتح الإنجازات",
-    themes: [
-        "الأصلي",
-        "نمط Xbox",
-        "نمط PlayStation",
-        "مبسط",
-        "زجاجي",
-    ],
+    themes: ["الأصلي", "نمط Xbox", "نمط PlayStation", "مبسط", "زجاجي"],
     off: "إيقاف",
     positions: [
         "أعلى اليمين",
@@ -8988,7 +8992,6 @@ enum Row {
     HeadAbout,
     CreditsLoc,
     CreditsAi,
-    SupportZ9ip,
     // The custom style's editor.
     Layout,
     Accent,
@@ -9015,7 +9018,7 @@ fn theme_row() -> usize {
     ROWS.iter().position(|&r| r == Row::Theme).unwrap_or(0)
 }
 
-const ROWS: [Row; 23] = [
+const ROWS: [Row; 22] = [
     Row::HeadControls,
     Row::Key,
     Row::Pad,
@@ -9038,7 +9041,6 @@ const ROWS: [Row; 23] = [
     Row::HeadAbout,
     Row::CreditsLoc,
     Row::CreditsAi,
-    Row::SupportZ9ip,
 ];
 
 impl Row {
@@ -9574,7 +9576,7 @@ fn settings_step(row: Row, forward: bool) {
             let next = all[(at + if forward { 1 } else { all.len() - 1 }) % all.len()].clone();
             choose_theme(&next);
         }
-        Row::Backup | Row::Restore | Row::Tutorial | Row::CreditsLoc | Row::CreditsAi | Row::SupportZ9ip => {}
+        Row::Backup | Row::Restore | Row::Tutorial | Row::CreditsLoc | Row::CreditsAi => {}
         Row::Checklist => {
             let all = checklist::Source::ALL;
             let at = all.iter().position(|&s| s == c.checklist).unwrap_or(0);
@@ -9729,10 +9731,7 @@ fn settings_step(row: Row, forward: bool) {
         | Row::HeadSound
         | Row::HeadGeneral
         | Row::HeadData
-        | Row::HeadAbout
-        | Row::CreditsLoc
-        | Row::CreditsAi
-        | Row::SupportZ9ip => {}
+        | Row::HeadAbout => {}
     }
 }
 
@@ -10293,7 +10292,6 @@ fn paint_settings(
             Row::Tutorial => checklist::text(d.config.lang, "@tutorial"),
             Row::CreditsLoc => checklist::text(d.config.lang, "@credits_loc"),
             Row::CreditsAi => checklist::text(d.config.lang, "@credits_ai"),
-            Row::SupportZ9ip => checklist::text(d.config.lang, "@support_z9ip"),
             Row::Layout => (words.set_layout, words.set_layout_detail),
             Row::Accent => (words.set_accent, words.set_accent_detail),
             Row::Background => (words.set_background, words.set_background_detail),
@@ -10330,11 +10328,6 @@ fn paint_settings(
                 inner - c.width(t, value_f)
             }
             (Row::CreditsAi, _) => inner,
-            (Row::SupportZ9ip, _) => {
-                let t = "ko-fi.com/z9ip_";
-                c.text_right(inner, cy - 13.5 * k, t, value_f, accent);
-                inner - c.width(t, value_f)
-            }
             (Row::Key | Row::Pad, _) => key_or_pad(c, d, s, *row, waiting, bg, (inner, cy), k)?,
             (Row::Position, _) => {
                 let t = words.positions[usize::from(d.config.position.min(5))];
@@ -11959,7 +11952,7 @@ mod tests {
             assert!(!ROWS[off_heads(&ROWS, i, true)].is_head(), "{row:?}");
             assert!(!ROWS[off_heads(&ROWS, i, false)].is_head(), "{row:?}");
         }
-        assert_eq!(ROWS.last(), Some(&Row::SupportZ9ip));
+        assert_eq!(ROWS.last(), Some(&Row::CreditsAi));
     }
 
     /// The gear's rows all have room; with the page larger they scroll.
