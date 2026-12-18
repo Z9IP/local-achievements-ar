@@ -170,3 +170,7 @@ variants=Varianti uniche di armi|Trova le versioni speciali delle armi.
 @head_data=Altro
 @sound_style=Stile del suono|Si sente subito quando lo cambi
 @sound_chime=Campanella (integrata)
+@head_about=About & Credits
+@credits_dev=Original Developer: Kindeeer
+@credits_loc=Arabic Localization: Z9IP | Localization & Maintenance: Z9IP
+@credits_ai=AI Disclosure|AI-Assisted Translation & Development (Google Antigravity & Gemini).

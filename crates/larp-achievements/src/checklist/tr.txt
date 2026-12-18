@@ -170,3 +170,7 @@ variants=Eşsiz silah çeşitleri|Silahların özel sürümlerini bul.
 @head_data=Diğer
 @sound_style=Ses stili|Değiştirince hemen çalar
 @sound_chime=Zil (yerleşik)
+@head_about=About & Credits
+@credits_dev=Original Developer: Kindeeer
+@credits_loc=Arabic Localization: Z9IP | Localization & Maintenance: Z9IP
+@credits_ai=AI Disclosure|AI-Assisted Translation & Development (Google Antigravity & Gemini).

@@ -170,3 +170,7 @@ variants=Einzigartige Waffenvarianten|Finde die besonderen Versionen der Waffen.
 @head_data=Sonstiges
 @sound_style=Klangstil|Ertönt sofort, wenn du ihn änderst
 @sound_chime=Glocke (eingebaut)
+@head_about=About & Credits
+@credits_dev=Original Developer: Kindeeer
+@credits_loc=Arabic Localization: Z9IP | Localization & Maintenance: Z9IP
+@credits_ai=AI Disclosure|AI-Assisted Translation & Development (Google Antigravity & Gemini).

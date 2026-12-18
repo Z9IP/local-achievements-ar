@@ -78,7 +78,7 @@ fn leave(b: &mut Board) {
     if b.welcome.is_some_and(|w| w.again) {
         closed(b);
         b.settings = Some(Settings {
-            row: ROWS.len() - 1,
+            row: ROWS.iter().position(|&r| r == Row::Tutorial).unwrap_or(ROWS.len() - 1),
             ..Settings::default()
         });
     } else {

@@ -170,3 +170,7 @@ variants=특별한 무기 변형|무기의 특별한 버전을 찾으세요.
 @head_data=기타
 @sound_style=소리 스타일|바꾸면 바로 들립니다
 @sound_chime=차임 (기본)
+@head_about=About & Credits
+@credits_dev=Original Developer: Kindeeer
+@credits_loc=Arabic Localization: Z9IP | Localization & Maintenance: Z9IP
+@credits_ai=AI Disclosure|AI-Assisted Translation & Development (Google Antigravity & Gemini).

@@ -965,7 +965,7 @@ fn veiled(state: &State, had: &[Had], i: usize) -> bool {
 
 // ------------------------------------------------------------ the texts
 
-const TEXTS: [(Lang, &str); 13] = [
+const TEXTS: [(Lang, &str); 14] = [
     (Lang::En, include_str!("checklist/en.txt")),
     (Lang::Pl, include_str!("checklist/pl.txt")),
     (Lang::De, include_str!("checklist/de.txt")),
@@ -979,6 +979,7 @@ const TEXTS: [(Lang, &str); 13] = [
     (Lang::ZhHans, include_str!("checklist/zh-hans.txt")),
     (Lang::ZhHant, include_str!("checklist/zh-hant.txt")),
     (Lang::Tr, include_str!("checklist/tr.txt")),
+    (Lang::Ar, include_str!("checklist/ar.txt")),
 ];
 
 type Texts = HashMap<&'static str, (&'static str, &'static str)>;
@@ -2587,6 +2588,8 @@ mod tests {
                             | "@pause"
                             | "@set"
                             | "@tutorial"
+                            | "@credits_loc"
+                            | "@credits_ai"
                             | "@sound_style"
                             | "@map_pack"
                             | "@story"

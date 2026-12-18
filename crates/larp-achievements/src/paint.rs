@@ -12,9 +12,139 @@ use windows_sys::Win32::Foundation::SIZE;
 use windows_sys::Win32::Graphics::Gdi::{
     ANTIALIASED_QUALITY, BI_RGB, BITMAPINFO, BITMAPINFOHEADER, CLIP_DEFAULT_PRECIS,
     CreateCompatibleDC, CreateDIBSection, CreateFontW, DEFAULT_CHARSET, DEFAULT_PITCH,
-    DIB_RGB_COLORS, DeleteDC, DeleteObject, GdiFlush, GetTextExtentPoint32W, OUT_DEFAULT_PRECIS,
-    SelectObject, SetBkMode, SetTextColor, TRANSPARENT, TextOutW,
+    DIB_RGB_COLORS, DeleteDC, DeleteObject, ETO_RTLREADING, ExtTextOutW, GdiFlush,
+    GetTextExtentPoint32W, OUT_DEFAULT_PRECIS, SelectObject, SetBkMode, SetTextColor, TRANSPARENT,
+    TextOutW,
 };
+
+const SSA_FALLBACK: u32 = 0x0000_0020;
+const SSA_GLYPHS: u32 = 0x0000_0080;
+const SSA_RTL: u32 = 0x0000_0100;
+const SSA_LINK: u32 = 0x0000_1000;
+
+#[link(name = "usp10")]
+unsafe extern "system" {
+    fn ScriptStringAnalyse(
+        hdc: *mut c_void,
+        p_string: *const c_void,
+        c_string: i32,
+        c_glyphs: i32,
+        i_charset: i32,
+        dw_flags: u32,
+        i_req_width: i32,
+        ps_control: *const c_void,
+        ps_state: *const c_void,
+        pi_dx: *const i32,
+        p_tabdef: *const c_void,
+        pb_in_class: *const u8,
+        pssa: *mut *mut c_void,
+    ) -> i32;
+    fn ScriptStringOut(
+        ssa: *mut c_void,
+        i_x: i32,
+        i_y: i32,
+        u_options: u32,
+        prc: *const c_void,
+        i_min_sel: i32,
+        i_max_sel: i32,
+        f_disabled: i32,
+    ) -> i32;
+    fn ScriptString_pSize(ssa: *mut c_void) -> *const SIZE;
+    fn ScriptStringFree(pssa: *mut *mut c_void) -> i32;
+}
+
+/// RAII wrapper around a Uniscribe `SCRIPT_STRING_ANALYSIS` handle.
+struct UniscribeString(*mut c_void);
+
+impl UniscribeString {
+    /// Analyses `wide` on `dc` with full BiDi + contextual Arabic shaping.
+    ///
+    /// SAFETY: `dc` must be a valid GDI DC with a font selected.
+    unsafe fn analyse(dc: *mut c_void, wide: &[u16], rtl: bool) -> Option<Self> {
+        if wide.is_empty() {
+            return None;
+        }
+        let c_string = i32::try_from(wide.len()).ok()?;
+        let c_glyphs = (c_string * 3 / 2 + 16).max(16);
+        let flags = SSA_GLYPHS | SSA_FALLBACK | SSA_LINK | if rtl { SSA_RTL } else { 0 };
+        let mut ssa = std::ptr::null_mut();
+        // SAFETY: `wide` lives for the call, `-1` selects Unicode analysis.
+        let hr = unsafe {
+            ScriptStringAnalyse(
+                dc,
+                wide.as_ptr().cast(),
+                c_string,
+                c_glyphs,
+                -1,
+                flags,
+                -1,
+                std::ptr::null(),
+                std::ptr::null(),
+                std::ptr::null(),
+                std::ptr::null(),
+                std::ptr::null(),
+                &mut ssa,
+            )
+        };
+        if hr >= 0 && !ssa.is_null() {
+            Some(Self(ssa))
+        } else {
+            None
+        }
+    }
+
+    fn width(&self) -> Option<f32> {
+        // SAFETY: `self.0` is a valid analysed string handle.
+        let p = unsafe { ScriptString_pSize(self.0) };
+        if p.is_null() {
+            None
+        } else {
+            // SAFETY: `ScriptString_pSize` returns a valid pointer while `self.0` lives.
+            Some(unsafe { (*p).cx as f32 })
+        }
+    }
+
+    fn draw(&self, x: i32, y: i32) -> bool {
+        // SAFETY: `self.0` is a valid analysed string handle for the current DC.
+        unsafe { ScriptStringOut(self.0, x, y, 0, std::ptr::null(), 0, 0, 0) >= 0 }
+    }
+}
+
+impl Drop for UniscribeString {
+    fn drop(&mut self) {
+        if !self.0.is_null() {
+            // SAFETY: `self.0` was allocated by `ScriptStringAnalyse`.
+            unsafe {
+                ScriptStringFree(&mut self.0);
+            }
+        }
+    }
+}
+
+/// Whether `c` is an Arabic combining diacritic / mark that must stay attached.
+fn is_arabic_mark(c: char) -> bool {
+    matches!(
+        c,
+        '\u{0610}'..='\u{061A}'
+            | '\u{064B}'..='\u{065F}'
+            | '\u{0670}'
+            | '\u{06D6}'..='\u{06ED}'
+    )
+}
+
+/// Whether `text` contains any Arabic character (needing RTL reading order).
+pub(crate) fn has_arabic(text: &str) -> bool {
+    text.chars().any(|c| {
+        matches!(
+            c,
+            '\u{0600}'..='\u{06FF}'
+                | '\u{0750}'..='\u{077F}'
+                | '\u{08A0}'..='\u{08FF}'
+                | '\u{FB50}'..='\u{FDFF}'
+                | '\u{FE70}'..='\u{FEFF}'
+        )
+    })
+}
 
 pub(crate) type Rgb = [u8; 3];
 
@@ -459,12 +589,21 @@ impl Canvas {
 
     /// `text`'s width in `f`.
     pub(crate) fn width(&mut self, text: &str, f: Font) -> f32 {
+        if text.is_empty() {
+            return 0.0;
+        }
         let h = self.font(f);
         let wide: Vec<u16> = text.encode_utf16().collect();
         let mut size = SIZE { cx: 0, cy: 0 };
         // SAFETY: the DC, its font and the text's units.
         unsafe {
             SelectObject(self.dc, h);
+            if has_arabic(text)
+                && let Some(ssa) = UniscribeString::analyse(self.dc, &wide, true)
+                && let Some(w) = ssa.width()
+            {
+                return w;
+            }
             GetTextExtentPoint32W(self.dc, wide.as_ptr(), wide.len() as i32, &mut size);
         }
         size.cx as f32
@@ -472,9 +611,13 @@ impl Canvas {
 
     /// `text` with its top at `top`, smoothed against what is drawn under it.
     pub(crate) fn text(&mut self, x: f32, top: f32, text: &str, f: Font, [r, g, b]: Rgb) {
+        if text.is_empty() {
+            return;
+        }
         let h = self.font(f);
         let wide: Vec<u16> = text.encode_utf16().collect();
         self.px();
+        let (ix, iy) = (x.round() as i32, top.round() as i32);
         // SAFETY: the DC, its font and the text's units.
         unsafe {
             SelectObject(self.dc, h);
@@ -482,13 +625,25 @@ impl Canvas {
                 self.dc,
                 u32::from(r) | u32::from(g) << 8 | u32::from(b) << 16,
             );
-            TextOutW(
-                self.dc,
-                x.round() as i32,
-                top.round() as i32,
-                wide.as_ptr(),
-                wide.len() as i32,
-            );
+            if has_arabic(text) {
+                if let Some(ssa) = UniscribeString::analyse(self.dc, &wide, true)
+                    && ssa.draw(ix, iy)
+                {
+                    return;
+                }
+                ExtTextOutW(
+                    self.dc,
+                    ix,
+                    iy,
+                    ETO_RTLREADING,
+                    std::ptr::null(),
+                    wide.as_ptr(),
+                    wide.len() as u32,
+                    std::ptr::null(),
+                );
+            } else {
+                TextOutW(self.dc, ix, iy, wide.as_ptr(), wide.len() as i32);
+            }
         }
     }
 
@@ -505,6 +660,9 @@ impl Canvas {
         }
         let chars: Vec<char> = text.chars().collect();
         for n in (0..chars.len()).rev() {
+            if chars.get(n).is_some_and(|&c| is_arabic_mark(c)) {
+                continue;
+            }
             let s: String = chars[..n].iter().collect::<String>().trim_end().to_owned() + "…";
             if self.width(&s, f) <= room {
                 return s;

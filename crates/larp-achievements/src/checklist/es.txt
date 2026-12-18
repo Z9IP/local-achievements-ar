@@ -170,3 +170,7 @@ variants=Variantes únicas de armas|Encuentra las versiones especiales de las ar
 @head_data=Otros
 @sound_style=Estilo de sonido|Suena en cuanto lo cambias
 @sound_chime=Campanilla (integrada)
+@head_about=About & Credits
+@credits_dev=Original Developer: Kindeeer
+@credits_loc=Arabic Localization: Z9IP | Localization & Maintenance: Z9IP
+@credits_ai=AI Disclosure|AI-Assisted Translation & Development (Google Antigravity & Gemini).

@@ -170,3 +170,7 @@ variants=Уникальные версии оружия|Найдите особ�
 @head_data=Прочее
 @sound_style=Стиль звука|Звучит сразу при смене
 @sound_chime=Колокольчик (встроенный)
+@head_about=About & Credits
+@credits_dev=Original Developer: Kindeeer
+@credits_loc=Arabic Localization: Z9IP | Localization & Maintenance: Z9IP
+@credits_ai=AI Disclosure|AI-Assisted Translation & Development (Google Antigravity & Gemini).

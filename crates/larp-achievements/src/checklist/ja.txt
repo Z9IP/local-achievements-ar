@@ -170,3 +170,7 @@ variants=特別な武器バリエーション|武器の特別版を見つける�
 @head_data=その他
 @sound_style=サウンドの種類|変更するとすぐに鳴ります
 @sound_chime=チャイム（内蔵）
+@head_about=About & Credits
+@credits_dev=Original Developer: Kindeeer
+@credits_loc=Arabic Localization: Z9IP | Localization & Maintenance: Z9IP
+@credits_ai=AI Disclosure|AI-Assisted Translation & Development (Google Antigravity & Gemini).

@@ -123,6 +123,13 @@ pub fn guide_now(me: Option<Here>) -> Option<Arrow> {
 
 /// How far, written: "350 m", "1.2 km" (a comma where the language has).
 fn far_text(lang: Lang, metres: u32) -> String {
+    if lang == Lang::Ar {
+        if metres < 1000 {
+            return format!("{metres} م");
+        }
+        let km = format!("{:.1}", metres as f32 / 1000.0);
+        return format!("{km} كم");
+    }
     if metres < 1000 {
         return format!("{metres} m");
     }

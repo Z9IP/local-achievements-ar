@@ -785,10 +785,11 @@ pub(crate) enum Lang {
     ZhHans,
     ZhHant,
     Tr,
+    Ar,
 }
 
 impl Lang {
-    pub(crate) const ALL: [Lang; 13] = [
+    pub(crate) const ALL: [Lang; 14] = [
         Lang::En,
         Lang::Pl,
         Lang::De,
@@ -802,6 +803,7 @@ impl Lang {
         Lang::ZhHans,
         Lang::ZhHant,
         Lang::Tr,
+        Lang::Ar,
     ];
 
     /// Its name in `achievements.ini` and in its names' file.
@@ -820,6 +822,7 @@ impl Lang {
             Lang::ZhHans => "zh-hans",
             Lang::ZhHant => "zh-hant",
             Lang::Tr => "tr",
+            Lang::Ar => "ar",
         }
     }
 }
@@ -858,6 +861,7 @@ fn native_name(lang: Lang) -> &'static str {
         Lang::ZhHans => "简体中文",
         Lang::ZhHant => "繁體中文",
         Lang::Tr => "Türkçe",
+        Lang::Ar => "العربية",
     }
 }
 
@@ -1674,6 +1678,11 @@ const BUILT_IN: &[(u32, Lang, &str)] = &[
         0x7952_987A,
         Lang::Ja,
         include_str!("titles/7952987A-ja.txt"),
+    ),
+    (
+        0x7952_987A,
+        Lang::Ar,
+        include_str!("titles/7952987A-ar.txt"),
     ),
 ];
 
@@ -3235,6 +3244,119 @@ const TR: Words = Words {
     grades: ["Bronz", "Gümüş", "Altın", "Platin"],
 };
 
+const AR: Words = Words {
+    unlocked: "تم فتح إنجاز!",
+    page: "الإنجازات",
+    unlocked_on: "تم الفتح",
+    unlocked_section: "الإنجازات المفتوحة",
+    locked_section: "الإنجازات المقفلة",
+    hidden_section: "الإنجازات المخفية",
+    hidden_count: "الإنجازات المخفية:",
+    hidden_detail: "ستظهر تفاصيل هذه الإنجازات بمجرد فتحها.",
+    masked_name: "إنجاز مخفي",
+    masked_detail: "تنبيه حرق: اختره لإظهار هذا الإنجاز فقط.",
+    expand: "توسيع",
+    show: "إظهار",
+    collapse: "طي",
+    conceal: "إخفاء",
+    pad: "زر يد التحكم",
+    see_all: "عرض الكل",
+    choose: "اختيار",
+    section_jump: "القسم",
+    page_jump: "تمرير",
+    close: "إغلاق",
+    points: "نقطة",
+    kept: "محفوظ على هذا الجهاز فقط. بدون حساب، بدون إنترنت.",
+    nothing: "لم يُفتح أي إنجاز بعد.",
+    filters: ["الكل", "المفتوحة", "المقفلة"],
+    find: "بحث",
+    type_key: "كتابة",
+    space: "مسافة",
+    done: "تم",
+    platinum: "بلاتينيوم! تم فتح جميع الإنجازات",
+    grades: ["برونزي", "فضي", "ذهبي", "بلاتينيوم"],
+    search: "بحث: ابدأ الكتابة",
+    search_pad: "بحث",
+    type_hint: "اكتب على لوحة المفاتيح",
+    cursor: "المؤشر",
+    symbols: "الرموز",
+    accents: "التشكيل",
+    caps: "أحرف كبيرة",
+    backspace: "حذف",
+    clear: "مسح",
+    no_match: "لا توجد نتائج مطابقة",
+    quote: ["«", "»"],
+    months: [
+        "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر",
+        "نوفمبر", "ديسمبر",
+    ],
+    settings: "الإعدادات",
+    set_key: "الفتح بمفتاح",
+    set_key_detail: "يُظهر ويُخفي هذه القائمة",
+    set_pad: "الفتح بيد التحكم",
+    set_position: "مكان ظهور الإشعارات",
+    set_position_detail: "موقع إشعارات فتح الإنجازات على الشاشة",
+    set_sound: "مستوى الصوت",
+    set_sound_detail: "ارتفاع الصوت، أو إيقافه",
+    set_lang: "اللغة",
+    set_lang_detail: "لغة القائمة والإشعارات",
+    lang_game: "اللعبة",
+    custom: "مخصص",
+    custom_title: "نمط مخصص",
+    edit: "تعديل",
+    set_layout: "تخطيط الإشعار",
+    set_layout_detail: "شكله ومكان كل عنصر",
+    set_accent: "لون التمييز",
+    set_accent_detail: "الأشرطة والإطارات والتمييز",
+    set_background: "الخلفية",
+    set_background_detail: "الألوان أسفل الإشعارات والقائمة",
+    set_effect: "التأثير",
+    set_effect_detail: "شفافية، أو توهج حول الإشعار",
+    effects: ["بدون", "شفاف", "توهج"],
+    set_list_look: "القائمة بهذه الألوان",
+    set_list_look_detail: "تطبيق هذا النمط على قائمة الإنجازات أيضاً",
+    yes: "نعم",
+    no: "لا",
+    default: "الافتراضي",
+    set_backup: "نسخ التقدم احتياطياً",
+    set_backup_detail: "نسخة من التقدم الحالي؛ كما تُنشأ نسخة عند البدء إذا تغير",
+    set_restore: "استعادة آخر نسخة",
+    set_restore_detail: "يُنسخ التقدم الحالي احتياطياً أولاً",
+    backup_none: "لا توجد نسخة بعد",
+    backed_up: "تم إنشاء النسخة",
+    press_again: "اضغط مجدداً للاستعادة",
+    restored: "تمت الاستعادة",
+    copies: "النسخ:",
+    set_seconds: "مدة بقاء الإشعارات",
+    set_seconds_detail: "عدد الثواني التي يبقى فيها الإشعار على الشاشة",
+    secs: " ث",
+    set_theme: "نمط الإشعارات",
+    set_theme_detail: "مظهر إشعارات فتح الإنجازات",
+    themes: [
+        "الأصلي",
+        "نمط Xbox",
+        "نمط PlayStation",
+        "مبسط",
+        "زجاجي",
+    ],
+    off: "إيقاف",
+    positions: [
+        "أعلى اليمين",
+        "أعلى الوسط",
+        "أسفل الوسط",
+        "أسفل اليمين",
+        "أعلى اليسار",
+        "أسفل اليسار",
+    ],
+    press_key: "اضغط مفتاحاً، أو Ctrl / Shift / Alt مع مفتاح...",
+    hold_pad: "اضغط باستمرار على 2-3 أزرار لثانية...",
+    pad_cancel: "زر واحد فقط للإلغاء",
+    key_taken: "الأحرف والأرقام ومفاتيح القائمة تتطلب Ctrl أو Shift أو Alt معها",
+    change: "تغيير",
+    back: "رجوع",
+    cancel: "إلغاء",
+};
+
 fn words(lang: Lang) -> &'static Words {
     match lang {
         Lang::En => &EN,
@@ -3250,6 +3372,7 @@ fn words(lang: Lang) -> &'static Words {
         Lang::ZhHans => &ZH_HANS,
         Lang::ZhHant => &ZH_HANT,
         Lang::Tr => &TR,
+        Lang::Ar => &AR,
     }
 }
 
@@ -3291,6 +3414,12 @@ fn credited(lang: Lang, n: usize) -> String {
         Lang::ZhHans => format!("已获得 {n} 项成就！"),
         Lang::ZhHant => format!("已獲得 {n} 項成就！"),
         Lang::Tr => format!("{n} başarım kazanıldı!"),
+        Lang::Ar => match n {
+            1 => "تم احتساب إنجاز واحد!".to_owned(),
+            2 => "تم احتساب إنجازين!".to_owned(),
+            3..=10 => format!("تم احتساب {n} إنجازات!"),
+            _ => format!("تم احتساب {n} إنجازاً!"),
+        },
     }
 }
 
@@ -3310,6 +3439,7 @@ fn unnamed_rest(lang: Lang, n: usize) -> String {
         Lang::ZhHans => format!("另有 {n} 项未解锁，无名称"),
         Lang::ZhHant => format!("另有 {n} 項未解鎖，無名稱"),
         Lang::Tr => format!("{n} kilitli başarım daha, adsız"),
+        Lang::Ar => format!("{n} مقفلة إضافية، بدون اسم"),
     }
 }
 
@@ -8855,6 +8985,9 @@ enum Row {
     Backup,
     Restore,
     Tutorial,
+    HeadAbout,
+    CreditsLoc,
+    CreditsAi,
     // The custom style's editor.
     Layout,
     Accent,
@@ -8881,7 +9014,7 @@ fn theme_row() -> usize {
     ROWS.iter().position(|&r| r == Row::Theme).unwrap_or(0)
 }
 
-const ROWS: [Row; 19] = [
+const ROWS: [Row; 22] = [
     Row::HeadControls,
     Row::Key,
     Row::Pad,
@@ -8901,6 +9034,9 @@ const ROWS: [Row; 19] = [
     Row::Backup,
     Row::Restore,
     Row::Tutorial,
+    Row::HeadAbout,
+    Row::CreditsLoc,
+    Row::CreditsAi,
 ];
 
 impl Row {
@@ -8908,7 +9044,12 @@ impl Row {
     fn is_head(self) -> bool {
         matches!(
             self,
-            Row::HeadControls | Row::HeadLook | Row::HeadSound | Row::HeadGeneral | Row::HeadData
+            Row::HeadControls
+                | Row::HeadLook
+                | Row::HeadSound
+                | Row::HeadGeneral
+                | Row::HeadData
+                | Row::HeadAbout
         )
     }
 }
@@ -9431,7 +9572,7 @@ fn settings_step(row: Row, forward: bool) {
             let next = all[(at + if forward { 1 } else { all.len() - 1 }) % all.len()].clone();
             choose_theme(&next);
         }
-        Row::Backup | Row::Restore | Row::Tutorial => {}
+        Row::Backup | Row::Restore | Row::Tutorial | Row::CreditsLoc | Row::CreditsAi => {}
         Row::Checklist => {
             let all = checklist::Source::ALL;
             let at = all.iter().position(|&s| s == c.checklist).unwrap_or(0);
@@ -9581,7 +9722,12 @@ fn settings_step(row: Row, forward: bool) {
                 play_sound(Tone::Normal);
             }
         }
-        Row::HeadControls | Row::HeadLook | Row::HeadSound | Row::HeadGeneral | Row::HeadData => {}
+        Row::HeadControls
+        | Row::HeadLook
+        | Row::HeadSound
+        | Row::HeadGeneral
+        | Row::HeadData
+        | Row::HeadAbout => {}
     }
 }
 
@@ -10086,7 +10232,8 @@ fn paint_settings(
                 Row::HeadLook => "@head_look",
                 Row::HeadSound => "@head_sound",
                 Row::HeadGeneral => "@head_general",
-                _ => "@head_data",
+                Row::HeadData => "@head_data",
+                _ => "@head_about",
             };
             let t = checklist::word(d.config.lang, key).to_uppercase();
             let head_h = HEAD_STEP * k - gap;
@@ -10130,7 +10277,8 @@ fn paint_settings(
             | Row::HeadLook
             | Row::HeadSound
             | Row::HeadGeneral
-            | Row::HeadData => ("", ""),
+            | Row::HeadData
+            | Row::HeadAbout => ("", ""),
             Row::Language => (words.set_lang, words.set_lang_detail),
             Row::Checklist => checklist::text(d.config.lang, "@set"),
             Row::Veil => checklist::text(d.config.lang, "@veil"),
@@ -10138,6 +10286,8 @@ fn paint_settings(
             Row::Backup => (words.set_backup, words.set_backup_detail),
             Row::Restore => (words.set_restore, words.set_restore_detail),
             Row::Tutorial => checklist::text(d.config.lang, "@tutorial"),
+            Row::CreditsLoc => checklist::text(d.config.lang, "@credits_loc"),
+            Row::CreditsAi => checklist::text(d.config.lang, "@credits_ai"),
             Row::Layout => (words.set_layout, words.set_layout_detail),
             Row::Accent => (words.set_accent, words.set_accent_detail),
             Row::Background => (words.set_background, words.set_background_detail),
@@ -10164,9 +10314,16 @@ fn paint_settings(
                 | Row::HeadLook
                 | Row::HeadSound
                 | Row::HeadGeneral
-                | Row::HeadData,
+                | Row::HeadData
+                | Row::HeadAbout,
                 _,
             ) => inner,
+            (Row::CreditsLoc, _) => {
+                let t = checklist::word(d.config.lang, "@credits_dev");
+                c.text_right(inner, cy - 13.5 * k, t, value_f, pal().muted);
+                inner - c.width(t, value_f)
+            }
+            (Row::CreditsAi, _) => inner,
             (Row::Key | Row::Pad, _) => key_or_pad(c, d, s, *row, waiting, bg, (inner, cy), k)?,
             (Row::Position, _) => {
                 let t = words.positions[usize::from(d.config.position.min(5))];
@@ -11791,7 +11948,7 @@ mod tests {
             assert!(!ROWS[off_heads(&ROWS, i, true)].is_head(), "{row:?}");
             assert!(!ROWS[off_heads(&ROWS, i, false)].is_head(), "{row:?}");
         }
-        assert_eq!(ROWS.last(), Some(&Row::Tutorial));
+        assert_eq!(ROWS.last(), Some(&Row::CreditsAi));
     }
 
     /// The gear's rows all have room; with the page larger they scroll.

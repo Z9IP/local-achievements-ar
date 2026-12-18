@@ -170,3 +170,7 @@ variants=Variantes únicas de armas|Ache as versões especiais das armas.
 @head_data=Outros
 @sound_style=Estilo do som|Toca assim que você o muda
 @sound_chime=Sino (embutido)
+@head_about=About & Credits
+@credits_dev=Original Developer: Kindeeer
+@credits_loc=Arabic Localization: Z9IP | Localization & Maintenance: Z9IP
+@credits_ai=AI Disclosure|AI-Assisted Translation & Development (Google Antigravity & Gemini).

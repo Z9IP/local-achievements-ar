@@ -170,3 +170,7 @@ variants=獨特武器變體|找到武器的特別版本。
 @head_data=其他
 @sound_style=音效風格|變更時立即播放
 @sound_chime=鈴聲（內建）
+@head_about=About & Credits
+@credits_dev=Original Developer: Kindeeer
+@credits_loc=Arabic Localization: Z9IP | Localization & Maintenance: Z9IP
+@credits_ai=AI Disclosure|AI-Assisted Translation & Development (Google Antigravity & Gemini).

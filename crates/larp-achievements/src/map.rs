@@ -399,7 +399,7 @@ pub(crate) fn counted<'a>(keys: impl Iterator<Item = &'a str>) -> HashMap<&'stat
 
 // ------------------------------------------------------------ the names
 
-const NAMES: [(Lang, &str); 13] = [
+const NAMES: [(Lang, &str); 14] = [
     (Lang::En, include_str!("map/names-en.txt")),
     (Lang::Pl, include_str!("map/names-pl.txt")),
     (Lang::De, include_str!("map/names-de.txt")),
@@ -413,6 +413,7 @@ const NAMES: [(Lang, &str); 13] = [
     (Lang::ZhHans, include_str!("map/names-zh-hans.txt")),
     (Lang::ZhHant, include_str!("map/names-zh-hant.txt")),
     (Lang::Tr, include_str!("map/names-tr.txt")),
+    (Lang::Ar, include_str!("map/names-ar.txt")),
 ];
 
 type Names = HashMap<&'static str, (&'static str, &'static str)>;
@@ -427,7 +428,7 @@ pub(crate) fn told(lang: Lang, key: &str) -> (&'static str, &'static str) {
 /// What `key` is called and the hint about it ("": none), in `lang` or in
 /// English.
 fn named(lang: Lang, key: &str) -> (&'static str, &'static str) {
-    static READ: [OnceLock<Names>; 13] = [const { OnceLock::new() }; 13];
+    static READ: [OnceLock<Names>; 14] = [const { OnceLock::new() }; 14];
     let of = |at: usize| {
         READ[at]
             .get_or_init(|| {

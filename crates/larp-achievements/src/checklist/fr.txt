@@ -170,3 +170,7 @@ variants=Variantes d'armes uniques|Trouvez les versions spéciales des armes.
 @head_data=Autres
 @sound_style=Style du son|Joué dès que vous le changez
 @sound_chime=Carillon (intégré)
+@head_about=About & Credits
+@credits_dev=Original Developer: Kindeeer
+@credits_loc=Arabic Localization: Z9IP | Localization & Maintenance: Z9IP
+@credits_ai=AI Disclosure|AI-Assisted Translation & Development (Google Antigravity & Gemini).
