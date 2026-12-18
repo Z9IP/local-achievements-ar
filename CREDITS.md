@@ -30,6 +30,13 @@ All original mod architecture, game integration, UI framework, audio/asset handl
 
 ---
 
+## Support
+
+- **Arabic localization maintainer:** Z9IP
+- **Ko-fi:** https://ko-fi.com/z9ip_
+
+---
+
 ## Disclaimer
 
 This is an **unofficial, independent Arabic localization fork** maintained by **Z9IP**. It is **not** an official release from **Kindeeer**, and **Z9IP** does not claim authorship or ownership of the original **Local Achievements** codebase.

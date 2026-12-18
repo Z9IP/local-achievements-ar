@@ -174,3 +174,4 @@ variants=独特武器变体|找到武器的特别版本。
 @credits_dev=Original Developer: Kindeeer
 @credits_loc=Arabic Localization: Z9IP | Localization & Maintenance: Z9IP
 @credits_ai=AI Disclosure|AI-Assisted Translation & Development (Google Antigravity & Gemini).
+@support_z9ip=Support Z9IP|If you enjoy this Arabic localization, you can support Z9IP on Ko-fi: https://ko-fi.com/z9ip_

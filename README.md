@@ -59,6 +59,20 @@ See [CREDITS.md](CREDITS.md) for full attribution details.
 
 ---
 
+## Support This Project
+
+Enjoying the Arabic localization?
+
+Your support helps **Z9IP** continue maintaining, improving, and expanding this project.
+
+Support **Z9IP** on Ko-fi:
+
+[![Support Z9IP on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/z9ip_)
+
+🔗 [https://ko-fi.com/z9ip_](https://ko-fi.com/z9ip_)
+
+---
+
 ## AI Disclosure
 
 This Arabic localization was developed with assistance from AI tools, including Google Antigravity and Gemini. AI assistance was used for translation, localization, code modifications, Arabic RTL support, and testing assistance.
