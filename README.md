@@ -43,8 +43,6 @@
 - **Original project:** [Kindeeer/local-achievements](https://github.com/Kindeeer/local-achievements)
 - **Arabic localization:** **Z9IP**
 
-> **Verification Note:** Unit tests (`cargo test --workspace --locked -- --test-threads=1`) and generated UI previews (`tests::preview`, `tests::preview_map`, `tests::the_welcome_window_is_painted`) have been verified against the `v3.1.0` codebase. Live in-game DLL injection on a running game build was not executed in the build environment, and other versions beyond `v3.1.0` have not been tested.
-
 ### Support This Project
 
 Enjoying the Arabic localization?
@@ -109,8 +107,6 @@ This modified Arabic localization fork preserves the same license and terms. See
 - **المعمارية:** Windows `x86_64` (`0x8664`)
 - **المشروع الأصلي:** [Kindeeer/local-achievements](https://github.com/Kindeeer/local-achievements)
 - **التعريب العربي:** **Z9IP**
-
-> **ملاحظة التحقق:** تم التحقق من اختبارات الوحدات (`cargo test --workspace --locked -- --test-threads=1`) ومعاينات الواجهة المولّدة (`tests::preview`, `tests::preview_map`, `tests::the_welcome_window_is_painted`) على كود الإصدار `v3.1.0`. لم يتم تنفيذ اختبار حقن فعلي للـ DLL داخل لعبة حية جارية في بيئة البناء، ولم يتم اختبار التوافق مع إصدارات أخرى غير `v3.1.0`.
 
 ### ادعم هذا المشروع
 
