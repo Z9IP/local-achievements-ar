@@ -30,6 +30,13 @@ All original mod architecture, game integration, UI framework, audio/asset handl
 
 ---
 
+## Arabic Localization Release History
+
+- **`arabic-v3.1.0-1`** — Initial public Arabic localization release (`v3.1.0` base, Windows `x86_64`, Uniscribe RTL/shaping, SHA-256: `03f531983cd20e1d89d4db5bb094976df09b1a4735762476485346d455d2da69`).
+- **`arabic-v3.1.0-2`** — Removed in-mod Ko-fi row while keeping in-mod About & Credits (**Z9IP**, **Kindeeer**, AI disclosure), updated mirrored EN/AR `README.md`, SHA-256: `6651c3114eac7af6157ec9d34af2b063a233b1bbd84d86bec48ea29c2fd65dfb`.
+
+---
+
 ## Support
 
 - **Arabic localization maintainer:** Z9IP
