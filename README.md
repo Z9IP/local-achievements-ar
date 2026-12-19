@@ -4,7 +4,7 @@
 
 ![Local Achievements](assets/banner.png)
 
-[English](#english) · [العربية](#العربية) · [Download Latest Release](https://github.com/Z9IP/local-achievements-ar/releases/latest) · [Support Z9IP on Ko-fi](https://ko-fi.com/z9ip_)
+[English](#english) · [العربية](#العربية) · [Download Latest Release](https://github.com/Z9IP/local-achievements-ar/releases/latest) · [Support Z9IP on Ko-fi](https://creators.sa/z9ipxm)
 
 ---
 
@@ -52,9 +52,9 @@
 
 ادعم **Z9IP** عبر Ko-fi:
 
-[![Support Z9IP on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/z9ip_)
+[![Support Z9IP on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://creators.sa/z9ipxm)
 
-[https://ko-fi.com/z9ip_](https://ko-fi.com/z9ip_)
+[https://creators.sa/z9ipxm](https://creators.sa/z9ipxm)
 
 ### الاعتمادات
 
@@ -118,9 +118,9 @@ Your support helps **Z9IP** continue maintaining, improving, and expanding this 
 
 Support **Z9IP** on Ko-fi:
 
-[![Support Z9IP on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/z9ip_)
+[![Support Z9IP on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://creators.sa/z9ipxm)
 
-[https://ko-fi.com/z9ip_](https://ko-fi.com/z9ip_)
+[https://creators.sa/z9ipxm](https://creators.sa/z9ipxm)
 
 ### Credits
 
